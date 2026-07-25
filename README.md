@@ -44,6 +44,7 @@ The signed library will be created at:
 
 ```text
 build/StrayPeaceful.dylib
+build/stray-peaceful-launcher
 ```
 
 `make check` uses the default Steam installation path. If Stray is installed
@@ -55,10 +56,15 @@ make check APP="/path/to/Stray.app"
 
 ## Install
 
+Steam on macOS does not support the Linux-style
+`DYLD_INSERT_LIBRARIES=... %command%` launch option. The project therefore
+builds a small native launcher that sets the environment variable and replaces
+itself with the real game process.
+
 Open Steam → Stray → Properties → General → Launch Options and enter:
 
 ```text
-DYLD_INSERT_LIBRARIES="/absolute/path/to/stray-peaceful-mac/build/StrayPeaceful.dylib" %command%
+"/absolute/path/to/stray-peaceful-mac/build/stray-peaceful-launcher" %command%
 ```
 
 Replace `/absolute/path/to/stray-peaceful-mac` with the actual clone location,
@@ -83,8 +89,8 @@ attack the cat.
 
 ## Uninstall
 
-Remove `DYLD_INSERT_LIBRARIES` from Steam Launch Options and restart the game.
-No original game files need to be restored.
+Clear Steam Launch Options and restart the game. No original game files need
+to be restored.
 
 ## Русская инструкция
 
@@ -99,14 +105,17 @@ Silicon. Стражи не замечают кота, а зурки не вид�
 make check
 ```
 
-Затем укажите абсолютный путь к собранной библиотеке в Steam → Stray →
+Затем укажите абсолютный путь к собранному launcher в Steam → Stray →
 «Свойства» → «Общие» → «Параметры запуска»:
 
 ```text
-DYLD_INSERT_LIBRARIES="/абсолютный/путь/stray-peaceful-mac/build/StrayPeaceful.dylib" %command%
+"/абсолютный/путь/stray-peaceful-mac/build/stray-peaceful-launcher" %command%
 ```
 
-Для удаления мода достаточно стереть эту строку из параметров запуска.
+На macOS Steam не понимает Linux-вариант
+`DYLD_INSERT_LIBRARIES=... %command%`, поэтому используется нативный
+launcher. Для удаления мода достаточно стереть эту строку из параметров
+запуска.
 
 ## License
 
